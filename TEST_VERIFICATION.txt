@@ -1,0 +1,18 @@
+Final verification performed in the container:
+
+1. Core game logic compiled successfully with javac.
+2. Persistence classes compiled successfully with javac.
+3. PasswordHasher was tested with correct and wrong passwords.
+4. UserStore was tested using a temporary user.home directory.
+5. MemoryGame tests covered initialization, winning all pairs, and timer loss.
+
+Command used:
+javac -encoding UTF-8 -d out-test $(find src/main/java/demo/memory/game src/main/java/demo/memory/model src/main/java/demo/memory/persistence -name "*.java") src/test/java/demo/memory/game/MemoryGameLogicTest.java
+java -cp out-test demo.memory.game.MemoryGameLogicTest
+
+Output:
+All Memory Matching Game tests passed.
+
+Note:
+The JavaFX window itself must be opened on a local machine with Maven and JavaFX support by running:
+mvn javafx:run
